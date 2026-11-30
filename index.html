@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Swastik Soni — first-year student at Newton School of Technology (NST ADYPU). Interactive 3D tools and open-source machine-learning examples.">
+<title>Swastik Soni — Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ff3131'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bezel:#050505;
+  --bg:#111111;
+  --surf:#171717;
+  --surf2:#1e1e1d;
+  --ink:#ece9e1;
+  --light:#fcf8ef;
+  --dim:rgba(236,233,225,.68);
+  --line:rgba(236,233,225,.16);
+  --line-strong:rgba(236,233,225,.38);
+  --brand:#ff3131;
+  --font-display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --font-sans:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-bit:"Pixelify Sans",ui-monospace,monospace;
+  --head-h:4.75rem;
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + env(safe-area-inset-top,0px));background:var(--bezel)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bezel);
+  color:var(--ink);
+  font:16px/1.65 var(--font-sans);
+  overflow-x:hidden;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+.mono{font-family:var(--font-mono);letter-spacing:-.02em}
+.skip{
+  position:absolute;left:-999px;top:0;
+  background:var(--light);color:var(--bg);
+  padding:.6rem 1rem;z-index:80;
+}
+.skip:focus{left:1rem;top:1rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,label:focus-visible{
+  outline:2px solid var(--light);outline-offset:3px;
+}
+
+.tv-shell{
+  min-height:100vh;
+  padding:clamp(8px,1.8vw,22px);
+  background:radial-gradient(circle at 50% 40%,#141414 0%,#050505 72%);
+}
+.crt-screen{
+  position:relative;
+  min-height:calc(100vh - clamp(16px,3.6vw,44px));
+  background:var(--bg);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.85),inset 0 0 80px rgba(0,0,0,.45);
+}
+.crt-fx{
+  position:absolute;inset:0;pointer-events:none;z-index:4;
+  border-radius:inherit;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px);
+  opacity:.16;
+}
+
+#sp{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brand);z-index:45}
+
+.vhs-head{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.2rem;
+  flex-wrap:wrap;
+  padding:.85rem clamp(1rem,3vw,2.2rem);
+  background:rgba(17,17,17,.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.76rem;text-transform:uppercase;
+}
+.hud-brand{min-width:0}
+.hud-brand strong{
+  display:block;font-family:var(--font-display);font-size:1.35rem;font-weight:400;
+  text-transform:none;letter-spacing:-.01em;color:var(--light);
+}
+.hud-brand span{display:block;margin-top:2px;font-family:var(--font-bit);font-size:.72rem;color:var(--dim);letter-spacing:.05em}
+#nav-toggle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nav-burger{
+  display:none;cursor:pointer;
+  border:1px solid var(--line-strong);padding:.35rem .7rem;color:var(--light);
+}
+.vhs-nav{display:flex;align-items:center;gap:1.05rem;flex-wrap:wrap}
+.vhs-nav a{color:var(--dim);padding:.2rem 0;position:relative;white-space:nowrap}
+.vhs-nav a:hover,.vhs-nav a.is-active{color:var(--light)}
+.vhs-nav a.is-active::before{content:"";display:inline-block;width:6px;height:6px;background:var(--light);margin-right:6px;vertical-align:1px}
+
+main{position:relative;z-index:5}
+section{
+  max-width:1100px;margin:0 auto;
+  padding:clamp(3rem,6vw,5.2rem) clamp(1rem,3vw,2.2rem);
+  border-bottom:1px solid var(--line);
+}
+section:last-of-type{border-bottom:0}
+.sec-kicker{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;color:var(--dim);
+  margin-bottom:1.35rem;padding-bottom:.6rem;border-bottom:1px dashed var(--line);
+}
+.sec-kicker .ch{color:var(--light)}
+h1{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(3rem,8vw,6.2rem);line-height:.92;
+  margin:0 0 .3em;color:var(--light);letter-spacing:-.025em;
+}
+h1 em{font-style:italic;color:var(--ink)}
+h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;
+  margin:0 0 1rem;color:var(--light);letter-spacing:-.02em;
+}
+.lead{max-width:58ch;color:var(--dim);margin:0 0 1.4rem;font-size:1.05rem}
+.tag{font-family:var(--font-mono);font-size:.92rem;color:var(--light);margin:0 0 1.1rem}
+
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  padding:.32rem .75rem;border:1px solid var(--line);background:rgba(255,255,255,.02);
+  color:var(--dim);font-family:var(--font-mono);font-size:.76rem;text-transform:uppercase;
+}
+button.chip{cursor:pointer;color:inherit;font:inherit;font-size:.76rem;text-transform:uppercase}
+button.chip[aria-pressed="true"]{background:var(--light);color:var(--bg);border-color:var(--light)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.2rem;border:1px solid var(--light);
+  background:var(--light);color:var(--bg);
+  font-family:var(--font-mono);font-size:.8rem;text-transform:uppercase;font-weight:600;
+}
+.btn:hover{background:var(--brand);border-color:var(--brand);color:var(--light)}
+.btn.ghost{background:transparent;color:var(--light);border-color:var(--line-strong)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:var(--light)}
+
+.term{
+  margin-top:1.2rem;padding:1rem 1.1rem;background:var(--surf);border:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.78rem;line-height:1.55;
+}
+.term b{color:var(--brand);font-weight:600}
+.term u{color:var(--dim);text-decoration:none}
+
+.sleeve-wrap{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.sleeve-stage{width:min(300px,100%);aspect-ratio:762/1120;perspective:1400px}
+.sleeve-card{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.16,1,.3,1);
+  cursor:pointer;border:0;padding:0;background:none;color:inherit;text-align:left;
+}
+.sleeve-card.is-flipped{transform:rotateY(180deg)}
+.sleeve-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#090909;border:1px solid rgba(255,255,255,.22);border-radius:5px;padding:1.15rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 24px 55px rgba(0,0,0,.78);
+}
+.sleeve-back{transform:rotateY(180deg);background:#0c0c0c}
+.sleeve-rules{border-block:1px solid rgba(236,233,225,.75);padding:.3rem 0;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;color:var(--light)}
+.sleeve-center{text-align:center;padding:1rem 0}
+.sleeve-center .kicker{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sleeve-center h3{font-family:var(--font-display);font-size:2.8rem;line-height:.9;font-weight:400;margin:.35rem 0;color:var(--light)}
+.sleeve-sticker{display:inline-block;background:var(--brand);color:#fff;font-family:var(--font-mono);font-size:.66rem;font-weight:600;text-transform:uppercase;padding:.3rem .6rem;transform:rotate(-3deg);margin-top:.45rem}
+.back-list{font-family:var(--font-mono);font-size:.7rem;line-height:1.5;color:var(--dim);margin:0;padding:0;list-style:none}
+.back-list li{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px dashed rgba(236,233,225,.14);padding:.28rem 0}
+.back-list strong{color:var(--light);font-weight:500}
+.sleeve-hint{font-family:var(--font-mono);font-size:.72rem;color:var(--dim);text-transform:uppercase}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem}
+.stat{background:var(--bg);padding:1rem 1.1rem}
+.stat b{display:block;font-family:var(--font-display);font-size:2.4rem;line-height:1;color:var(--light);font-weight:400}
+.stat span{display:block;margin-top:.35rem;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;color:var(--dim)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{
+  background:var(--surf);border:1px solid var(--line);padding:1.2rem 1.25rem;
+  display:flex;flex-direction:column;gap:.65rem;
+}
+.card:hover,.card.is-selected{border-color:var(--light)}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase}
+.card .id{color:var(--brand);font-weight:600}
+.card .cat{color:var(--dim)}
+.card h3{margin:0;font-family:var(--font-display);font-size:1.7rem;line-height:1.1;font-weight:400;color:var(--light)}
+.card p{margin:0;color:var(--dim);font-size:.95rem}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:.76rem}
+.card a.pr{color:var(--light);border-bottom:1px solid var(--brand);padding-bottom:1px}
+.card a.pr:hover{color:var(--brand)}
+.dt{font-size:.8rem;color:var(--dim)}
+.dt summary{cursor:pointer;color:var(--light);font-family:var(--font-mono);text-transform:uppercase;font-size:.72rem}
+.dt dl{margin:.6rem 0 0;display:grid;gap:.12rem}
+.dt dt{color:var(--light);font-size:.68rem;text-transform:uppercase}
+.dt dd{margin:0 0 .4rem;word-break:break-word}
+.dt code{color:var(--light);background:var(--bg);padding:.12rem .35rem;border:1px solid var(--line);display:inline-block;font-size:.72rem}
+
+.note{font-family:var(--font-mono);font-size:.78rem;color:var(--dim);margin:0 0 1rem}
+.bar{height:4px;background:var(--surf2);margin:1rem 0 .45rem;overflow:hidden}
+.bar div{height:100%;width:100%;background:repeating-linear-gradient(to right,var(--light) 0 4px,transparent 4px 7px)}
+
+.vhs-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:.85rem clamp(1rem,3vw,2.2rem);
+  border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;color:var(--dim);
+}
+.vhs-foot a{color:var(--light);border-bottom:1px solid var(--brand)}
+.vhs-foot-group{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav-burger{display:inline-block}
+  .vhs-head{position:relative}
+  .vhs-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(17,17,17,.97);border-bottom:1px solid var(--line);padding:.4rem 0;
+    z-index:31;
+  }
+  #nav-toggle:checked ~ .vhs-nav{display:flex}
+  .vhs-nav a{padding:.75rem 1.2rem;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .vhs-head{align-items:flex-start}
+  .stats{grid-template-columns:1fr 1fr}
+  h1{font-size:clamp(2.6rem,16vw,3.6rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .crt-fx{display:none}
+  .sleeve-card.is-flipped{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<div id="sp" aria-hidden="true"></div>
+
+<div class="tv-shell">
+  <div class="crt-screen">
+    <div class="crt-fx" aria-hidden="true"></div>
+
+    <header class="vhs-head">
+      <a class="hud-brand" href="#about">
+        <strong>Swastik Soni</strong>
+        <span>First-year · NST ADYPU</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" hidden>
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+      <nav class="vhs-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#open-source">Open source</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about">
+        <div class="sec-kicker">
+          <span class="ch">CH-01 // PROFILE</span>
+          <span>Newton School of Technology (NST ADYPU)</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>Swastik <em>Soni</em></h1>
+            <p class="tag" id="tagline">First-year developer / learning open source / Python, ML basics and testing</p>
+            <p class="lead">I’m Swastik, a first-year student who likes building interactive tools and finding out how ideas work. I make software people can poke at — chaotic systems in 3D, text turning into tokens and vectors — and I contribute small, tested examples to an open machine-learning course.</p>
+            <div class="chips" aria-label="Areas of work">
+              <span class="chip">First-year student</span>
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Three.js</span>
+              <span class="chip">Python 3</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">ML fundamentals</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#projects">See my projects</a>
+              <a class="btn ghost" href="https://github.com/SwastikChamp" target="_blank" rel="noopener">github.com/SwastikChamp ↗</a>
+            </div>
+            <div class="term" aria-label="Project snapshot">
+              <div><b>›</b> CHAOS</div>
+              <div><u>Interactive 3D attractor and vector-field visualizer</u></div>
+              <div><b>›</b> LLM Pipeline Explorer</div>
+              <div><u>Browser tool: text → tokens → simple 3D vectors</u></div>
+              <div><b>›</b> Open source</div>
+              <div><u>Ten Python examples for S&amp;AI’s ML-For-Beginners</u></div>
+            </div>
+          </div>
+          <div class="sleeve-wrap">
+            <div class="sleeve-stage">
+              <button type="button" id="sleeve" class="sleeve-card" aria-pressed="false" aria-label="Flip profile card">
+                <div class="sleeve-face">
+                  <div class="sleeve-rules"><span>VHS ARCHIVE</span><span>E26B07F0623</span></div>
+                  <div class="sleeve-center">
+                    <div class="kicker">NST ADYPU · S&amp;AI</div>
+                    <h3>Swastik<br>Soni</h3>
+                    <div class="sleeve-sticker">Curious builder</div>
+                  </div>
+                  <div class="sleeve-rules"><span>Year 2026</span><span>SP mode</span></div>
+                </div>
+                <div class="sleeve-face sleeve-back">
+                  <div class="sleeve-rules"><span>Tape specs</span><span>Side B</span></div>
+                  <ul class="back-list">
+                    <li><span>Owner</span><strong>Swastik Soni</strong></li>
+                    <li><span>URN</span><strong>e26b07f0623</strong></li>
+                    <li><span>Institution</span><strong>NST ADYPU</strong></li>
+                    <li><span>Level</span><strong>First-year</strong></li>
+                    <li><span>GitHub</span><strong>SwastikChamp</strong></li>
+                    <li><span>Focus</span><strong>Interactive tools</strong></li>
+                  </ul>
+                </div>
+              </button>
+            </div>
+            <span class="sleeve-hint">Click the sleeve to flip</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>Featured personal projects</span></div>
+          <div class="stat"><b>2</b><span>Interactive 3D projects</span></div>
+          <div class="stat"><b>10</b><span>Open-source course examples</span></div>
+          <div class="stat"><b>7</b><span>Built-in CHAOS attractors</span></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="sec-kicker">
+          <span class="ch">CH-02 // FEATURED PROJECTS</span>
+          <span>Interactive software</span>
+        </div>
+        <h2>Things I’ve made</h2>
+        <p class="lead">These are the two projects I want people to open first. Both are things you can drive with sliders, clicks, or a prompt — not slide decks.</p>
+        <div class="grid project-grid">
+          <article class="card">
+            <div class="top"><span class="id">Visualization</span><span class="cat">3D simulation</span></div>
+            <h3>CHAOS — attractor &amp; vector-field visualizer</h3>
+            <p>A live particle simulation of dynamical attractors. Switch among built-in systems (Lorenz, Aizawa, Halvorsen, Thomas, Chen, Four-Wing, Dadras), then change parameters, particle count, speed, colour palette, point size, pause, and auto-rotate. A Groq-backed “dream” prompt can synthesize a custom attractor on top of those presets.</p>
+            <div class="chips">
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Three.js</span>
+              <span class="chip">Groq</span>
+            </div>
+            <div class="meta">
+              <span class="cat">Local project · no public demo URL yet</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="id">Learning tool</span><span class="cat">Browser app</span></div>
+            <h3>LLM Pipeline Explorer</h3>
+            <p>A small page that shows how text becomes tokens, then simple vectors. Build a word vocabulary from example sentences, tokenize a new sentence (unknown words marked UNK), and plot word-based 3D points you can rotate. Coordinates come from the first character, average character value, and word length — a teaching sketch, not a trained embedding model.</p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Canvas</span>
+            </div>
+            <div class="meta">
+              <a class="pr" href="https://llm-pipeliner.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="open-source">
+        <div class="sec-kicker">
+          <span class="ch">CH-03 // OPEN-SOURCE WORK</span>
+          <span>S-AI-Projects / ML-For-Beginners</span>
+        </div>
+        <h2>Course contributions</h2>
+        <p class="lead">Alongside those projects I sent ten small, standard-library Python examples into the <a class="pr" href="https://github.com/S-AI-Projects/ML-For-Beginners" target="_blank" rel="noopener">S&amp;AI ML-For-Beginners</a> course. Each row is its own pull request. The PRs are open; this page does not claim they are merged.</p>
+        <div class="bar" aria-hidden="true"><div></div></div>
+        <p class="note">10 of 10 pull request links · fork <a class="pr" href="https://github.com/SwastikChamp/ML-For-Beginners" target="_blank" rel="noopener">SwastikChamp/ML-For-Beginners</a></p>
+        <div class="chips" id="flt" role="group" aria-label="Filter by lesson area" style="margin:0 0 1.1rem">
+          <button type="button" class="chip" aria-pressed="true" data-f="All">All</button>
+          <button type="button" class="chip" aria-pressed="false" data-f="Classification">Classification</button>
+          <button type="button" class="chip" aria-pressed="false" data-f="Clustering">Clustering</button>
+          <button type="button" class="chip" aria-pressed="false" data-f="NLP">NLP</button>
+          <button type="button" class="chip" aria-pressed="false" data-f="Introduction">Introduction</button>
+          <button type="button" class="chip" aria-pressed="false" data-f="Regression">Regression</button>
+        </div>
+        <div class="grid" id="oss-grid">
+          <article class="card" data-c="Classification">
+            <div class="top"><span class="id">R37-T031</span><span class="cat">Classification</span></div>
+            <h3>Confusion matrix, precision and recall: a runnable example</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/61">PR #61 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>A stated zero-denominator policy for precision and recall</dd>
+              <dt>Lesson folder</dt><dd>4-Classification/1-Introduction</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T031</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Classification">
+            <div class="top"><span class="id">R37-T032</span><span class="cat">Classification</span></div>
+            <h3>Confusion matrix, precision and recall: boundary cases</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/62">PR #62 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Boundary cases: a stated zero-denominator policy for precision and recall</dd>
+              <dt>Lesson folder</dt><dd>4-Classification/3-Classifiers-2</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T032</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Clustering">
+            <div class="top"><span class="id">R37-T033</span><span class="cat">Clustering</span></div>
+            <h3>K-Means assignment step with a declared tie rule</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/63">PR #63 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Comparing two approaches: direct code against a hand-made expected table</dd>
+              <dt>Lesson folder</dt><dd>5-Clustering/2-K-Means</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T033</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="NLP">
+            <div class="top"><span class="id">R37-T034</span><span class="cat">NLP</span></div>
+            <h3>Prompt-length preflight with a state trace</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/68">PR #68 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Invariant and state trace for a token budget</dd>
+              <dt>Lesson folder</dt><dd>6-NLP/5-Hotel-Reviews-2</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T034</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Clustering">
+            <div class="top"><span class="id">R37-T035</span><span class="cat">Clustering</span></div>
+            <h3>Point assignment behind a callable adapter</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/112">PR #112 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Offline adapter: a callable interface with a local mock</dd>
+              <dt>Lesson folder</dt><dd>5-Clustering/1-Visualize</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T035</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Introduction">
+            <div class="top"><span class="id">R37-T036</span><span class="cat">Introduction</span></div>
+            <h3>Structural rubric checker with before/after equivalence</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/69">PR #69 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Baseline, then a refactor proven equivalent</dd>
+              <dt>Lesson folder</dt><dd>1-Introduction/4-techniques-of-ML</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T036</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Classification">
+            <div class="top"><span class="id">R37-T037</span><span class="cat">Classification</span></div>
+            <h3>Worked confusion matrix with a regression test</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/70">PR #70 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Worked example executed as a regression test</dd>
+              <dt>Lesson folder</dt><dd>4-Classification/1-Introduction</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T037</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Regression">
+            <div class="top"><span class="id">R37-T038</span><span class="cat">Regression</span></div>
+            <h3>MAE and RMSE with invalid-data recovery</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/71">PR #71 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Invalid data handled, then recovery on the next valid input</dd>
+              <dt>Lesson folder</dt><dd>2-Regression/2-Data</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T038</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="NLP">
+            <div class="top"><span class="id">R37-T039</span><span class="cat">NLP</span></div>
+            <h3>Token budget check with a three-budget comparison</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/72">PR #72 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Evaluation experiment: three token budgets compared</dd>
+              <dt>Lesson folder</dt><dd>6-NLP/1-Introduction-to-NLP</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T039</dd>
+            </dl></details>
+          </article>
+          <article class="card" data-c="Introduction">
+            <div class="top"><span class="id">R37-T040</span><span class="cat">Introduction</span></div>
+            <h3>Risk-scenario rubric with three applied questions</h3>
+            <div class="meta"><a class="pr" target="_blank" rel="noopener" href="https://github.com/S-AI-Projects/ML-For-Beginners/pull/73">PR #73 ↗</a></div>
+            <details class="dt"><summary>Task details</summary><dl class="mono">
+              <dt>Focus</dt><dd>Three applied questions, each with an executable check</dd>
+              <dt>Lesson folder</dt><dd>1-Introduction/4-techniques-of-ML</dd>
+              <dt>Branch</dt><dd>student/e26b07f0623/R37-T040</dd>
+            </dl></details>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="sec-kicker">
+          <span class="ch">CH-04 // CONTACT</span>
+          <span>Public profile</span>
+        </div>
+        <h2>Contact</h2>
+        <p class="lead">The best ways to reach me are email, LinkedIn, and GitHub.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:coffeewithswastik@gmail.com">coffeewithswastik@gmail.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/swastik-soni-23654a22a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn ghost" href="https://github.com/SwastikChamp" target="_blank" rel="noopener">github.com/SwastikChamp ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="vhs-foot">
+      <span>Swastik Soni · e26b07f0623 · NST ADYPU</span>
+      <div class="vhs-foot-group">
+        <a href="mailto:coffeewithswastik@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/swastik-soni-23654a22a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/SwastikChamp" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  const sleeve = $("#sleeve");
+  if(sleeve){
+    sleeve.addEventListener("click", () => {
+      const on = sleeve.classList.toggle("is-flipped");
+      sleeve.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  const flt = $("#flt");
+  if(flt){
+    flt.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if(!b) return;
+      $$("#flt button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+      $$("#oss-grid .card").forEach(c => {
+        c.style.display = (b.dataset.f==="All" || c.dataset.c===b.dataset.f) ? "" : "none";
+      });
+    });
+  }
+
+  const sections = $$("main section");
+  const navLinks = $$(".vhs-nav a");
+  const bar = $("#sp");
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if(bar) bar.style.width = (h>0 ? scrollY/h*100 : 0) + "%";
+    let cur = sections[0]?.id;
+    for(const s of sections) if(s.getBoundingClientRect().top <= 160) cur = s.id;
+    navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href")==="#"+cur));
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  $$(".vhs-nav a").forEach(a => a.addEventListener("click", () => {
+    const t = $("#nav-toggle");
+    if(t) t.checked = false;
+  }));
+})();
+</script>
+</body>
+</html>
